@@ -1,0 +1,7 @@
+Prompt: 
+    1. current dashboard of admin not responsive and broken fix it 
+    2. read database schema and SRS and create required pages based on it
+    3. create folder name (admin) that include routes of admin 
+    4. create sidebar tabs
+    5. make routes show views only no logic now 
+    6. no auth 

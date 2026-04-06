@@ -16,10 +16,51 @@ class SubjectController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $subjects = Subject::with('grade.stage')->latest()->paginate(10);
-        return view('admin.subjects.index', compact('subjects'));
+        $query = Subject::with('grade.stage')->withCount('courses');
+
+        // Stats
+        $stats = [
+            'total' => Subject::count(),
+            'active' => Subject::where('is_active', true)->count(),
+            'inactive' => Subject::where('is_active', false)->count(),
+        ];
+
+        // Filters
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('grade_id')) {
+            $query->where('grade_id', $request->grade_id);
+        }
+
+        if ($request->filled('stage_id')) {
+            $query->whereHas('grade', function($q) use ($request) {
+                $q->where('stage_id', $request->stage_id);
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->status == 'active');
+        }
+
+        $subjects = $query->latest()->paginate(10)->withQueryString();
+        $stages = Stage::where('is_active', true)->get();
+        
+        // Load grades filtered by stage if stage_id is present
+        $gradesQuery = Grade::where('is_active', true);
+        if ($request->filled('stage_id')) {
+            $gradesQuery->where('stage_id', $request->stage_id);
+        }
+        $grades = $gradesQuery->get();
+        
+        if ($request->ajax()) {
+            return view('admin.subjects._table', compact('subjects'))->render();
+        }
+
+        return view('admin.subjects.index', compact('subjects', 'stats', 'grades', 'stages'));
     }
 
     /**

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منشئ الاختبارات | نظام إدارةالمحتوى</title>
+    <!-- Bootstrap 5 RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --bg-light: #f8fbff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+        }
+
+        .exam-header-card {
+            border: none;
+            border-top: 8px solid var(--primary-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            background: #fff;
+        }
+
+        .question-card {
+            border: none;
+            border-right: 6px solid transparent;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            margin-bottom: 1.5rem;
+            background: #fff;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+        }
+
+        .question-card.active {
+            border-right-color: var(--primary-color);
+        }
+
+        .drag-handle {
+            cursor: grab;
+            color: #ddd;
+            font-size: 1.2rem;
+            padding: 5px;
+            position: absolute;
+            top: 50%;
+            right: -25px;
+            transform: translateY(-50%);
+        }
+
+        .question-actions-top {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-circle {
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 12px;
+        }
+
+        .matching-pair {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .collapse-toggle {
+            cursor: pointer;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .card-footer {
+            background: #fafbfc;
+            border-top: 1px solid #f1f3f5;
+            padding: 0.75rem 1.25rem;
+        }
+
+        #add-question-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            border-radius: 50px;
+            padding: 12px 25px;
+            box-shadow: 0 4px 15px rgba(78, 115, 223, 0.3);
+        }
+
+        .ghost-card {
+            opacity: 0.5;
+            background: #e9ecef;
+            border: 2px dashed #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <!-- Exam Info Section -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-lg-9">
+            <div class="exam-header-card p-4">
+                <h4 class="mb-4 font-weight-bold"><i class="bi bi-file-earmark-plus me-2"></i> إنشاء اختبار جديد</h4>
+                <div class="row g-3">
+                    <div class="col-md-12 mb-2">
+                        <label class="form-label font-weight-bold">عنوان الاختبار</label>
+                        <input type="text" class="form-control form-control-lg border-0 bg-light" placeholder="أدخل عنوان الاختبار هنا..." required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">المرحلة الدراسية</label>
+                        <select class="form-select border-0 bg-light">
+                            <option selected disabled>اختر المرحلة...</option>
+                            <option>المرحلة الابتدائية</option>
+                            <option>المرحلة الإعدادية</option>
+                            <option>المرحلة الثانوية</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">الصف الدراسي</label>
+                        <select class="form-select border-0 bg-light">
+                            <option selected disabled>اختر الصف...</option>
+                            <option>الصف الأول</option>
+                            <option>الصف الثاني</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">المادة</label>
+                        <select class="form-select border-0 bg-light">
+                            <option selected disabled>اختر المادة...</option>
+                            <option>اللغة العربية</option>
+                            <option>الرياضيات</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mt-3">
+                        <label class="form-label small">مدة الاختبار (بالدقائق)</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control border-0 bg-light" placeholder="60">
+                            <span class="input-group-text border-0 bg-light">دقيقة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Questions Area -->
+    <div class="row justify-content-center">
+        <div class="col-lg-9" id="questions-container">
+            <!-- Questions will be injected here -->
+        </div>
+    </div>
+</div>
+
+<!-- Floating Action Button -->
+<button id="add-question-btn" class="btn btn-primary d-flex align-items-center mb-5" onclick="addNewQuestion()">
+    <i class="bi bi-plus-circle-fill me-2 fs-5"></i> إضافة سؤال جديد
+</button>
+
+<!-- SortableJS library for Drag & Drop -->
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+<script>
+    let questionCounter = 0;
+
+    // Default template builders
+    const templates = {
+        mcq: (id) => `
+            <div class="options-list mt-3">
+                <div class="option-item">
+                    <input type="radio" name="correct_${id}" class="form-check-input" checked>
+                    <input type="text" class="form-control border-0 bg-light" placeholder="الخيار الأول">
+                    <button class="btn btn-link text-danger p-0" onclick="removeOption(this)"><i class="bi bi-x-lg"></i></button>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="correct_${id}" class="form-check-input">
+                    <input type="text" class="form-control border-0 bg-light" placeholder="الخيار الثاني">
+                    <button class="btn btn-link text-danger p-0" onclick="removeOption(this)"><i class="bi bi-x-lg"></i></button>
+                </div>
+                <button class="btn btn-sm btn-outline-primary mt-2" onclick="addOption(${id})">
+                    <i class="bi bi-plus"></i> إضافة خيار
+                </button>
+            </div>
+        `,
+        tf: (id) => `
+            <div class="tf-options d-flex gap-4 mt-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="tf_${id}" id="t_${id}" checked>
+                    <label class="form-check-label" for="t_${id}">صح</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="tf_${id}" id="f_${id}">
+                    <label class="form-check-label" for="f_${id}">خطأ</label>
+                </div>
+            </div>
+        `,
+        essay: () => `
+            <div class="mt-3">
+                <p class="text-muted small mb-2">مساحة مخصصة لإجابة الطالب الطويلة...</p>
+                <textarea class="form-control bg-light border-0" rows="3" disabled></textarea>
+            </div>
+        `,
+        blank: () => `
+            <div class="mt-3">
+                <p class="text-muted small">استخدم [___] لتحديد مكان الفراغ في السؤال أعلاه.</p>
+                <input type="text" class="form-control bg-light border-0" placeholder="الإجابة الصحيحة المقترحة">
+            </div>
+        `,
+        matching: (id) => `
+            <div class="matching-container mt-3">
+                <div class="matching-pairs" id="matching-list-${id}">
+                    <div class="matching-pair">
+                        <input type="text" class="form-control border-0 bg-light" placeholder="الطرف الأول">
+                        <i class="bi bi-arrow-left-right align-self-center text-muted"></i>
+                        <input type="text" class="form-control border-0 bg-light" placeholder="الطرف الثاني">
+                        <button class="btn btn-link text-danger p-0" onclick="this.parentElement.remove()"><i class="bi bi-trash"></i></button>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-primary mt-2" onclick="addMatchingPair(${id})">
+                    <i class="bi bi-plus"></i> إضافة زوج مطابقة
+                </button>
+            </div>
+        `
+    };
+
+    function addNewQuestion(type = 'mcq') {
+        questionCounter++;
+        const container = document.getElementById('questions-container');
+        const qId = questionCounter;
+        
+        const card = document.createElement('div');
+        card.className = 'card question-card active';
+        card.id = `q-card-${qId}`;
+        card.innerHTML = `
+            <div class="drag-handle"><i class="bi bi-grip-vertical"></i></div>
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center gap-3 w-50">
+                        <span class="badge bg-primary rounded-circle p-2" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center">${qId}</span>
+                        <select class="form-select border-0 bg-white shadow-sm" onchange="changeQuestionType(${qId}, this.value)">
+                            <option value="mcq" ${type === 'mcq' ? 'selected' : ''}>اختيار من متعدد</option>
+                            <option value="tf" ${type === 'tf' ? 'selected' : ''}>صح أو خطأ</option>
+                            <option value="essay" ${type === 'essay' ? 'selected' : ''}>سؤال مقالي</option>
+                            <option value="blank" ${type === 'blank' ? 'selected' : ''}>إكمال الفراغات</option>
+                            <option value="matching" ${type === 'matching' ? 'selected' : ''}>توصيل المقاطع</option>
+                        </select>
+                    </div>
+                    <div class="question-actions-top">
+                        <button class="btn btn-light btn-circle border text-muted" onclick="duplicateQuestion(${qId})" title="تكرار"><i class="bi bi-layers"></i></button>
+                        <button class="btn btn-light btn-circle border text-danger" onclick="deleteQuestion(${qId})" title="حذف"><i class="bi bi-trash"></i></button>
+                        <button class="btn btn-light btn-circle border text-primary" data-bs-toggle="collapse" data-bs-target="#body-${qId}" title="طي/توسيع"><i class="bi bi-chevron-up"></i></button>
+                    </div>
+                </div>
+                
+                <div id="body-${qId}" class="collapse show">
+                    <div class="mb-3">
+                        <input type="text" class="form-control form-control-lg border-0 bg-light" placeholder="اكتب نص السؤال هنا...">
+                    </div>
+                    <div class="question-content" id="content-${qId}">
+                        ${templates[type](qId)}
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+                <div class="mark-input d-flex align-items-center gap-2">
+                    <label class="small text-muted me-2">الدرجة:</label>
+                    <input type="number" class="form-control form-control-sm text-center" value="1" style="width: 60px;">
+                </div>
+                <div class="form-check form-switch small">
+                    <input class="form-check-input" type="checkbox" id="req-${qId}" checked>
+                    <label class="form-check-label text-muted" for="req-${qId}">مطلوب</label>
+                </div>
+            </div>
+        `;
+        
+        container.appendChild(card);
+        window.scrollTo({ top: card.offsetTop - 100, behavior: 'smooth' });
+        
+        // Remove active class from other cards
+        document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        
+        // Focus question input
+        card.querySelector('input[type="text"]').focus();
+    }
+
+    function changeQuestionType(id, type) {
+        const contentArea = document.getElementById(`content-${id}`);
+        contentArea.innerHTML = templates[type](id);
+    }
+
+    function deleteQuestion(id) {
+        if(confirm('هل أنت متأكد من حذف هذا السؤال؟')) {
+            document.getElementById(`q-card-${id}`).remove();
+        }
+    }
+
+    function duplicateQuestion(id) {
+        const original = document.getElementById(`q-card-${id}`);
+        const clone = original.cloneNode(true);
+        const newId = ++questionCounter;
+        
+        clone.id = `q-card-${newId}`;
+        // Update IDs in the clone
+        clone.innerHTML = clone.innerHTML.replace(new RegExp(`_${id}`, 'g'), `_${newId}`);
+        // Manually re-attach listeners if they were lost, but here we use inline onclick
+        
+        original.after(clone);
+        clone.classList.add('active');
+    }
+
+    function addOption(id) {
+        const container = document.querySelector(`#q-card-${id} .options-list`);
+        const item = document.createElement('div');
+        item.className = 'option-item';
+        item.innerHTML = `
+            <input type="radio" name="correct_${id}" class="form-check-input">
+            <input type="text" class="form-control border-0 bg-light" placeholder="خيار جديد">
+            <button class="btn btn-link text-danger p-0" onclick="removeOption(this)"><i class="bi bi-x-lg"></i></button>
+        `;
+        container.insertBefore(item, container.lastElementChild);
+        item.querySelector('input[type="text"]').focus();
+    }
+
+    function removeOption(btn) {
+        const list = btn.parentElement.parentElement;
+        if(list.querySelectorAll('.option-item').length > 1) {
+            btn.parentElement.remove();
+        } else {
+            alert('يجب أن يحتوي السؤال على خيار واحد على الأقل');
+        }
+    }
+
+    function addMatchingPair(id) {
+        const list = document.getElementById(`matching-list-${id}`);
+        const div = document.createElement('div');
+        div.className = 'matching-pair';
+        div.innerHTML = `
+            <input type="text" class="form-control border-0 bg-light" placeholder="الطرف الأول">
+            <i class="bi bi-arrow-left-right align-self-center text-muted"></i>
+            <input type="text" class="form-control border-0 bg-light" placeholder="الطرف الثاني">
+            <button class="btn btn-link text-danger p-0" onclick="this.parentElement.remove()"><i class="bi bi-trash"></i></button>
+        `;
+        list.appendChild(div);
+    }
+
+    // Initialize Sortable for Drag & Drop
+    const questionsContainer = document.getElementById('questions-container');
+    new Sortable(questionsContainer, {
+        animation: 150,
+        handle: '.drag-handle',
+        ghostClass: 'ghost-card',
+        onEnd: function() {
+            // Re-order badges if needed
+            document.querySelectorAll('.question-card').forEach((card, index) => {
+                card.querySelector('.badge').textContent = index + 1;
+            });
+        }
+    });
+
+    // Add example questions
+    window.onload = function() {
+        addNewQuestion('mcq'); // Q1: MCQ
+        addNewQuestion('essay'); // Q2: Essay
+    }
+</script>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

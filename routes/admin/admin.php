@@ -115,73 +115,84 @@ Route::prefix('subjects')->name('subjects.')->group(function () {
     Route::get('/get-grades/{stage}', [SubjectController::class, 'getGradesByStage'])->name('getGrades');
 });
 
+// AJAX Routes for cascading dropdowns
+Route::get('/grades/by-stage/{stage_id}', function ($stage_id) {
+    try {
+        $grades = \App\Models\Grade::where('stage_id', $stage_id)
+            ->where('is_active', true)
+            ->select('id', 'name')
+            ->orderBy('name')
+            ->get();
+        
+        return response()->json([
+            'success' => true,
+            'grades' => $grades
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading grades: ' . $e->getMessage()
+        ], 500);
+    }
+});
+
+Route::get('/subjects/by-grade/{grade_id}', function ($grade_id) {
+    try {
+        $subjects = \App\Models\Subject::where('grade_id', $grade_id)
+            ->where('is_active', true)
+            ->select('id', 'name')
+            ->orderBy('name')
+            ->get();
+        
+        return response()->json([
+            'success' => true,
+            'subjects' => $subjects
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error loading subjects: ' . $e->getMessage()
+        ], 500);
+    }
+});
+
+use App\Http\Controllers\admin\CourseController;
+
 //  Courses
 Route::prefix('courses')->name('courses.')->group(function () {
-    Route::get('/', function () {
-        return view('admin.courses.index');
-    })->name('index');
-    Route::get('/create', function () {
-        return view('admin.courses.create');
-    })->name('create');
-    Route::post('/', function () {
-        return redirect()->route('admin.courses.index');
-    })->name('store');
-    Route::get('/{course}', function ($course) {
-        return view('admin.courses.edit');
-    })->name('show');
-    Route::get('/{course}/edit', function ($course) {
-        return view('admin.courses.edit');
-    })->name('edit');
-    Route::put('/{course}', function ($course) {
-        return redirect()->route('admin.courses.index');
-    })->name('update');
-    Route::delete('/{course}', function ($course) {
-        return redirect()->route('admin.courses.index');
-    })->name('destroy');
+    Route::get('/', [CourseController::class, 'index'])->name('index');
+    Route::get('/create', [CourseController::class, 'create'])->name('create');
+    Route::post('/', [CourseController::class, 'store'])->name('store');
+    Route::get('/{course}/edit', [CourseController::class, 'edit'])->name('edit');
+    Route::put('/{course}', [CourseController::class, 'update'])->name('update');
+    Route::delete('/{course}', [CourseController::class, 'destroy'])->name('destroy');
+    Route::patch('/{course}/toggle-status', [CourseController::class, 'toggleStatus'])->name('toggle-status');
 });
+
+use App\Http\Controllers\admin\UnitController;
 
 //  Units
 Route::prefix('units')->name('units.')->group(function () {
-    Route::get('/', function () {
-        return view('admin.units.index');
-    })->name('index');
-    Route::get('/create', function () {
-        return view('admin.units.create');
-    })->name('create');
-    Route::post('/', function () {
-        return redirect()->route('admin.units.index');
-    })->name('store');
-    Route::get('/{unit}/edit', function ($unit) {
-        return view('admin.units.edit');
-    })->name('edit');
-    Route::put('/{unit}', function ($unit) {
-        return redirect()->route('admin.units.index');
-    })->name('update');
-    Route::delete('/{unit}', function ($unit) {
-        return redirect()->route('admin.units.index');
-    })->name('destroy');
+    Route::get('/', [UnitController::class, 'index'])->name('index');
+    Route::get('/create', [UnitController::class, 'create'])->name('create');
+    Route::post('/', [UnitController::class, 'store'])->name('store');
+    Route::get('/{unit}/edit', [UnitController::class, 'edit'])->name('edit');
+    Route::put('/{unit}', [UnitController::class, 'update'])->name('update');
+    Route::delete('/{unit}', [UnitController::class, 'destroy'])->name('destroy');
+    Route::patch('/{unit}/toggle-status', [UnitController::class, 'toggleStatus'])->name('toggle-status');
 });
+
+use App\Http\Controllers\admin\LessonController;
 
 // Lessons
 Route::prefix('lessons')->name('lessons.')->group(function () {
-    Route::get('/', function () {
-        return view('admin.lessons.index');
-    })->name('index');
-    Route::get('/create', function () {
-        return view('admin.lessons.create');
-    })->name('create');
-    Route::post('/', function () {
-        return redirect()->route('admin.lessons.index');
-    })->name('store');
-    Route::get('/{lesson}/edit', function ($lesson) {
-        return view('admin.lessons.edit');
-    })->name('edit');
-    Route::put('/{lesson}', function ($lesson) {
-        return redirect()->route('admin.lessons.index');
-    })->name('update');
-    Route::delete('/{lesson}', function ($lesson) {
-        return redirect()->route('admin.lessons.index');
-    })->name('destroy');
+    Route::get('/', [LessonController::class, 'index'])->name('index');
+    Route::get('/create', [LessonController::class, 'create'])->name('create');
+    Route::post('/', [LessonController::class, 'store'])->name('store');
+    Route::get('/{lesson}/edit', [LessonController::class, 'edit'])->name('edit');
+    Route::put('/{lesson}', [LessonController::class, 'update'])->name('update');
+    Route::delete('/{lesson}', [LessonController::class, 'destroy'])->name('destroy');
+    Route::patch('/{lesson}/toggle-status', [LessonController::class, 'toggleStatus'])->name('toggle-status');
 });
 
 //  Exams

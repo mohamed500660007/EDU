@@ -12,10 +12,33 @@ class StageController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
-        $stages = Stage::withCount('grades')->latest()->paginate(10);
-        return view('admin.stages.index', compact('stages'));
+        $query = Stage::withCount('grades');
+
+        // Stats
+        $stats = [
+            'total' => Stage::count(),
+            'active' => Stage::where('is_active', true)->count(),
+            'inactive' => Stage::where('is_active', false)->count(),
+        ];
+
+        // Filters
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->status == 'active');
+        }
+
+        $stages = $query->latest()->paginate(10)->withQueryString();
+        
+        if ($request->ajax()) {
+            return view('admin.stages._table', compact('stages'))->render();
+        }
+
+        return view('admin.stages.index', compact('stages', 'stats'));
     }
 
     /**

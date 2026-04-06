@@ -13,11 +13,38 @@ class GradeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        // return "moa";
-        $grades = Grade::with('stage')->latest()->paginate(10);
-        return view('admin.grades.index', compact('grades'));
+        $query = Grade::with('stage')->withCount('subjects');
+
+        // Stats
+        $stats = [
+            'total' => Grade::count(),
+            'active' => Grade::where('is_active', true)->count(),
+            'inactive' => Grade::where('is_active', false)->count(),
+        ];
+
+        // Filters
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('stage_id')) {
+            $query->where('stage_id', $request->stage_id);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->status == 'active');
+        }
+
+        $grades = $query->latest()->paginate(10)->withQueryString();
+        $stages = Stage::where('is_active', true)->get();
+        
+        if ($request->ajax()) {
+            return view('admin.grades._table', compact('grades'))->render();
+        }
+
+        return view('admin.grades.index', compact('grades', 'stats', 'stages'));
     }
 
     /**

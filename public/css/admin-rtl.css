@@ -920,3 +920,193 @@ body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-head
 .pl-1 { padding-right: 0.25rem !important; padding-left: 0 !important; }
 .pl-2 { padding-right: 0.5rem !important; padding-left: 0 !important; }
 .pl-3 { padding-right: 1rem !important; padding-left: 0 !important; }
+
+/* ---- Premium UI/UX Helpers ---- */
+.glass-header {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(78, 115, 223, 0.1);
+}
+
+.card-premium {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.table-premium thead th {
+    background-color: #f8f9fc;
+    border-top: none !important;
+    border-bottom: 2px solid #eef2f7 !important;
+    color: #4e73df;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 1.25rem 1rem !important;
+}
+
+.table-premium tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table-premium tbody tr:hover {
+    background-color: rgba(78, 115, 223, 0.02) !important;
+    transform: scale(1.002);
+}
+
+.subject-icon-box {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-left: 15px;
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.15);
+}
+
+.bg-soft-primary { background-color: rgba(78, 115, 223, 0.1) !important; color: #4e73df !important; }
+.bg-soft-success { background-color: rgba(28, 200, 138, 0.1) !important; color: #1cc88a !important; }
+.bg-soft-info { background-color: rgba(54, 185, 204, 0.1) !important; color: #36b9cc !important; }
+.bg-soft-warning { background-color: rgba(246, 194, 62, 0.1) !important; color: #f6c23e !important; }
+.bg-soft-danger { background-color: rgba(231, 74, 59, 0.1) !important; color: #e74a3b !important; }
+
+.btn-action {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px !important;
+    transition: all 0.2s ease;
+    border: none !important;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.pagination-premium .page-link {
+    border: none;
+    border-radius: 8px !important;
+    margin: 0 3px;
+    color: #4e73df;
+    font-weight: 600;
+}
+
+.pagination-premium .page-item.active .page-link {
+    background: linear-gradient(135deg, #4e73df 0%, #224abe 100%) !important;
+    box-shadow: 0 4px 10px rgba(78, 115, 223, 0.3);
+}
+
+/* ---- Custom Switch RTL Fixes ---- */
+.custom-control {
+    padding-right: 2.25rem !important;
+    padding-left: 0 !important;
+    text-align: right;
+}
+
+.custom-control-input {
+    right: 0 !important;
+    left: auto !important;
+}
+
+.custom-control-label::before,
+.custom-control-label::after {
+    right: -2.25rem !important;
+    left: auto !important;
+}
+
+.custom-switch .custom-control-label::before {
+    left: auto !important;
+    right: -2.25rem !important;
+    border-radius: 1rem !important;
+    width: 2.25rem !important;
+    height: 1.15rem !important;
+    top: 0.15rem !important;
+}
+
+.custom-switch .custom-control-label::after {
+    left: auto !important;
+    right: calc(-2.25rem + 2px) !important;
+    border-radius: 50% !important;
+    width: calc(1.15rem - 4px) !important;
+    height: calc(1.15rem - 4px) !important;
+    top: calc(0.15rem + 2px) !important;
+    background-color: #adb5bd !important;
+}
+
+.custom-switch .custom-control-input:checked ~ .custom-control-label::after {
+    transform: translateX(-1.1rem) !important;
+    background-color: #fff !important;
+}
+
+.custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+}
+
+.cursor-pointer {
+    cursor: pointer !important;
+}
+
+td.text-center .custom-switch {
+    display: inline-block;
+}
+
+/* ---- Custom Switch RTL Fixes ---- */
+.custom-control {
+    padding-right: 2.25rem !important;
+    padding-left: 0 !important;
+    text-align: right;
+}
+
+.custom-control-input {
+    right: 0 !important;
+    left: auto !important;
+}
+
+.custom-control-label::before,
+.custom-control-label::after {
+    right: -2.25rem !important;
+    left: auto !important;
+}
+
+.custom-switch .custom-control-label::before {
+    left: auto !important;
+    right: -2.25rem !important;
+    border-radius: 1rem !important;
+    width: 2.25rem !important;
+}
+
+.custom-switch .custom-control-label::after {
+    left: auto !important;
+    right: calc(-2.25rem + 2px) !important;
+    border-radius: 50% !important;
+    width: calc(1rem - 4px) !important;
+    height: calc(1rem - 4px) !important;
+    background-color: #adb5bd !important;
+}
+
+.custom-switch .custom-control-input:checked ~ .custom-control-label::after {
+    transform: translateX(-1.25rem) !important;
+    background-color: #fff !important;
+}
+
+.custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+}
+
+.cursor-pointer {
+    cursor: pointer !important;
+}
+
+td.text-center .custom-switch {
+    display: inline-block;
+}

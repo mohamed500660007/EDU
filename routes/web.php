@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
 /*
 |--------------------------------------------------------------------------
 | Admin Routes - المنصة التعليمية
@@ -10,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 | NO business logic, NO database queries.
 |--------------------------------------------------------------------------
 */
-
+/*
 // Redirect root to admin dashboard
 Route::get('/', function () {
     return redirect()->route('admin.dashboard');
@@ -61,7 +59,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('show');
     });
 
-    // ── Students ───────────────────────────
+    // ── Students
     Route::prefix('students')->name('students.')->group(function () {
         Route::get('/', function () {
             return view('admin.students.index');
@@ -71,7 +69,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('show');
     });
 
-    // ── Stages (المراحل الدراسية) ──────────
+    // ── Stages ──────────
     Route::prefix('stages')->name('stages.')->group(function () {
         Route::get('/', function () {
             return view('admin.stages.index');
@@ -93,7 +91,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── Grades (الصفوف الدراسية) ───────────
+    //  Grades
     Route::prefix('grades')->name('grades.')->group(function () {
         Route::get('/', function () {
             return view('admin.grades.index');
@@ -115,7 +113,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── Subjects (المواد الدراسية) ─────────
+    //  Subjects
     Route::prefix('subjects')->name('subjects.')->group(function () {
         Route::get('/', function () {
             return view('admin.subjects.index');
@@ -137,7 +135,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── Courses (الكورسات) ─────────────────
+    //  Courses
     Route::prefix('courses')->name('courses.')->group(function () {
         Route::get('/', function () {
             return view('admin.courses.index');
@@ -162,7 +160,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── Units (الوحدات) ────────────────────
+    //  Units
     Route::prefix('units')->name('units.')->group(function () {
         Route::get('/', function () {
             return view('admin.units.index');
@@ -184,7 +182,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── Lessons (الدروس) ───────────────────
+    // Lessons
     Route::prefix('lessons')->name('lessons.')->group(function () {
         Route::get('/', function () {
             return view('admin.lessons.index');
@@ -206,7 +204,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── Exams (الامتحانات) ──────────────────
+    //  Exams
     Route::prefix('exams')->name('exams.')->group(function () {
         Route::get('/', function () {
             return view('admin.exams.index');
@@ -231,7 +229,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── Questions (الأسئلة) ─────────────────
+    //  Questions
     Route::prefix('questions')->name('questions.')->group(function () {
         Route::get('/', function () {
             return view('admin.questions.index');
@@ -253,7 +251,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── Exam Attempts (محاولات الامتحانات) ──
+    //  Exam Attempts
     Route::prefix('exam-attempts')->name('exam-attempts.')->group(function () {
         Route::get('/', function () {
             return view('admin.exam-attempts.index');
@@ -263,7 +261,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('show');
     });
 
-    // ── Subscriptions (الاشتراكات) ──────────
+    //  Subscriptions
     Route::prefix('subscriptions')->name('subscriptions.')->group(function () {
         Route::get('/', function () {
             return view('admin.subscriptions.index');
@@ -276,7 +274,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('cancel');
     });
 
-    // ── Payments (المدفوعات) ─────────────────
+    // ── Payments
     Route::prefix('payments')->name('payments.')->group(function () {
         Route::get('/', function () {
             return view('admin.payments.index');
@@ -286,7 +284,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('show');
     });
 
-    // ── Coupons (كوبونات الخصم) ──────────────
+    //  Coupons
     Route::prefix('coupons')->name('coupons.')->group(function () {
         Route::get('/', function () {
             return view('admin.coupons.index');
@@ -308,7 +306,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('destroy');
     });
 
-    // ── AI Conversations (محادثات AI) ───────
+    //  AI Conversations
     Route::prefix('ai-conversations')->name('ai-conversations.')->group(function () {
         Route::get('/', function () {
             return view('admin.ai-conversations.index');
@@ -318,14 +316,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('show');
     });
 
-    // ── AI Messages (رسائل AI) ──────────────
+    //  AI Messages
     Route::prefix('ai-messages')->name('ai-messages.')->group(function () {
         Route::get('/', function () {
             return view('admin.ai-messages.index');
         })->name('index');
     });
 
-    // ── Reports (التقارير) ──────────────────
+    //  Reports
     Route::prefix('reports')->name('reports.')->group(function () {
         Route::get('/students', function () {
             return view('admin.reports.students');
@@ -341,7 +339,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('exams');
     });
 
-    // ── Settings (الإعدادات) ─────────────────
+    //  Settings
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/general', function () {
             return view('admin.settings.general');
@@ -357,7 +355,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('updateNotifications');
     });
 
-    // ── Notifications (الإشعارات) ───────────
+    // ── Notifications
     Route::prefix('notifications')->name('notifications.')->group(function () {
         Route::get('/', function () {
             return view('admin.notifications.index');
@@ -376,3 +374,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('markRead');
     });
 });
+
+*/

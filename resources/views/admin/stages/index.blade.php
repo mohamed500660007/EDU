@@ -3,8 +3,8 @@
 @section('title', 'المراحل الدراسية')
 @section('page-title', 'المراحل الدراسية')
 @section('breadcrumb')
-    <li class="breadcrumb-item">الهيكل الدراسي</li>
-    <li class="breadcrumb-item active">المراحل</li>
+<li class="breadcrumb-item">الهيكل الدراسي</li>
+<li class="breadcrumb-item active">المراحل</li>
 @endsection
 
 @section('content')
@@ -35,47 +35,85 @@
                 </tr>
             </thead>
             <tbody>
+                @forelse($stages as $stage)
                 <tr>
-                    <td>1</td>
-                    <td><strong>المرحلة الابتدائية</strong></td>
-                    <td><code>primary</code></td>
-                    <td>المرحلة الابتدائية من الصف الأول إلى السادس</td>
-                    <td><span class="badge badge-info">6</span></td>
-                    <td>1</td>
-                    <td><span class="badge badge-success">نشط</span></td>
+                    <td>{{ ($stages->currentPage() - 1) * $stages->perPage() + $loop->iteration }}</td>
+                    <td><strong>{{ $stage->name }}</strong></td>
+                    <td><code>{{ $stage->slug }}</code></td>
+                    <td>{{ Str::limit($stage->description, 50) }}</td>
+                    <td><span class="badge badge-info">{{ $stage->grades_count }}</span></td>
+                    <td>{{ $stage->order }}</td>
+                    <td class="text-center">
+                        <form action="{{ route('admin.stages.toggle-status', $stage->id) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input"
+                                    id="statusSwitchStage{{ $stage->id }}"
+                                    {{ $stage->is_active ? 'checked' : '' }}
+                                    onchange="this.form.submit()">
+                                <label class="custom-control-label cursor-pointer" for="statusSwitchStage{{ $stage->id }}">
+                                    @if($stage->is_active)
+                                    <span class="text-success small">نشط</span>
+                                    @else
+                                    <span class="text-danger small">غير نشط</span>
+                                    @endif
+                                </label>
+                            </div>
+                        </form>
+                    </td>
                     <td class="table-actions">
-                        <a href="{{ route('admin.stages.edit', 1) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i></a>
-                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                        <a href="{{ route('admin.stages.edit', $stage->id) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i></a>
+                        <form action="{{ route('admin.stages.destroy', $stage->id) }}" method="POST" class="d-inline" id="delete-form-{{ $stage->id }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="button" class="btn btn-sm btn-danger btn-delete" data-id="{{ $stage->id }}"><i class="fas fa-trash"></i></button>
+                        </form>
                     </td>
                 </tr>
+                @empty
                 <tr>
-                    <td>2</td>
-                    <td><strong>المرحلة الإعدادية</strong></td>
-                    <td><code>middle</code></td>
-                    <td>المرحلة الإعدادية من الصف الأول إلى الثالث</td>
-                    <td><span class="badge badge-info">3</span></td>
-                    <td>2</td>
-                    <td><span class="badge badge-success">نشط</span></td>
-                    <td class="table-actions">
-                        <a href="{{ route('admin.stages.edit', 2) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i></a>
-                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
-                    </td>
+                    <td colspan="8" class="text-center">لا توجد مراحل دراسية مضافة حتى الآن.</td>
                 </tr>
-                <tr>
-                    <td>3</td>
-                    <td><strong>المرحلة الثانوية</strong></td>
-                    <td><code>secondary</code></td>
-                    <td>المرحلة الثانوية من الصف الأول إلى الثالث</td>
-                    <td><span class="badge badge-info">3</span></td>
-                    <td>3</td>
-                    <td><span class="badge badge-success">نشط</span></td>
-                    <td class="table-actions">
-                        <a href="{{ route('admin.stages.edit', 3) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i></a>
-                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
-                    </td>
-                </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
+    @if ($stages->hasPages())
+    <div class="card-footer clearfix">
+        <div class="float-left">
+            {{ $stages->links() }}
+        </div>
+        <div class="float-right text-muted mt-2">
+            عرض من {{ $stages->firstItem() }} إلى {{ $stages->lastItem() }} من إجمالي {{ $stages->total() }} سجل
+        </div>
+    </div>
+    @endif
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $('.btn-delete').on('click', function(e) {
+            e.preventDefault();
+            let id = $(this).data('id');
+
+            Swal.fire({
+                title: 'هل أنت متأكد؟',
+                text: "لن تتمكن من استرجاع هذا السجل!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'نعم، احذفه!',
+                cancelButtonText: 'إلغاء'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $('#delete-form-' + id).submit();
+                }
+            });
+        });
+    });
+</script>
+@endpush

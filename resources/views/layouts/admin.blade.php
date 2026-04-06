@@ -137,6 +137,30 @@
     });
 </script>
 
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
+
+    @if(Session::has('success'))
+        Toast.fire({icon: 'success', title: '{!! Session::get('success') !!}'});
+    @endif
+    
+    @if(Session::has('error'))
+        Toast.fire({icon: 'error', title: '{!! Session::get('error') !!}'});
+    @endif
+</script>
+
 <!-- Additional Page Scripts -->
 @stack('scripts')
 </body>

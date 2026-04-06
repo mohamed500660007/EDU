@@ -5,3 +5,6 @@ Prompt:
     4. create sidebar tabs
     5. make routes show views only no logic now 
     6. no auth 
+
+    Prompt 2:
+    1.  create subjects CRUD operations 
